@@ -24,9 +24,10 @@ export default async function Header() {
           {[...NAV, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => (
             <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 font-label-md text-[14px] font-extrabold tracking-wide text-white transition hover:bg-white/20">{n.label}</Link>
           ))}
+          <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="rounded-full px-3 py-2 font-label-md text-[14px] font-extrabold tracking-wide text-white transition hover:bg-white/20">Shop</a>
         </nav>
         <div className="flex items-center gap-2">
-          <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !min-h-[40px] !px-3.5 !py-1.5" aria-label="Shop J4AI on WhatsApp"><Icon name="storefront" className="text-[18px]" /><span className="hidden sm:inline">Shop</span></a>
+          <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !min-h-[40px] !px-3.5 !py-1.5 md:hidden" aria-label="Shop J4AI on WhatsApp"><Icon name="storefront" className="text-[18px]" /><span className="hidden sm:inline">Shop</span></a>
           <Link href="/donate" className="btn-secondary !min-h-[40px] !px-3.5 !py-1.5"><Icon name="favorite" fill className="text-[18px]" />Donate</Link>
           <Link href={account} aria-label={session?.user ? "Account" : "Log in"} className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-primary">
             <Icon name="person" className="text-[18px]" />
