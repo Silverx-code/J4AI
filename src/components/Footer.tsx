@@ -11,7 +11,7 @@ export default async function Footer() {
           <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">{s.tagline}. Every girl deserves dignity, education and comfort.</p>
         </div>
         <div className="grid grid-cols-2 gap-1 font-body-sm text-body-sm">
-          {[["/editions", "Editions"], ["/impact", "Impact & transparency"], ["/news", "News & press"], ["/get-involved", "Get involved"], ["/donate", "Donate"], ["/about", "About"], ["/contact", "Contact"]].map(([h, l]) => (
+          {[["/impact", "Editions & impact"], ["/news", "News & press"], ["/get-involved", "Get involved"], ["/donate", "Donate"], ["/about", "About"], ["/contact", "Contact"]].map(([h, l]) => (
             <Link key={h} href={h} className="py-1 text-on-surface-variant hover:text-primary">{l}</Link>
           ))}
         </div>

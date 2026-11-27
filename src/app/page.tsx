@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getEditionBySlug, getNextEdition, getPublishedPosts, getStats } from "@/lib/queries";
 import { formatDate, formatDateRange } from "@/lib/utils";
 import { Icon, StatusChip } from "@/components/ui";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Home" };
@@ -138,6 +139,8 @@ export default async function HomePage() {
           />
         </div>
       </section>
+
+      <NewsletterSignup />
 
       <section aria-labelledby="news-title">
         <div className="mb-5 flex items-end justify-between gap-4">

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 import { db, schema } from "@/db";
 import type { FinanceLine, Pair } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
@@ -25,6 +26,21 @@ const safeUrl = (v: FormDataEntryValue | null) => {
   return s.startsWith("/") || /^https?:\/\//i.test(s) ? s : null;
 };
 
+export async function createAdminUser(_previousState: { error?: string; success?: string }, fd: FormData) {
+  await requireAdmin();
+  const name = str(fd.get("name")).trim();
+  const email = str(fd.get("email")).trim().toLowerCase();
+  const password = str(fd.get("password"));
+  if (name.length < 2 || name.length > 100) return { error: "Enter a name between 2 and 100 characters." };
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
+  if (password.length < 12 || password.length > 128) return { error: "Use a password between 12 and 128 characters." };
+  const [existing] = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, email)).limit(1);
+  if (existing) return { error: "An account already exists with that email." };
+  await db.insert(schema.users).values({ name, email, passwordHash: await bcrypt.hash(password, 12), role: "ADMIN" });
+  revalidatePath("/admin/users");
+  return { success: `Admin account created for ${email}.` };
+}
+
 /* ---------- signups / enquiries / donations ---------- */
 export async function setSignupStatus(fd: FormData) {
   await requireAdmin();
@@ -38,6 +54,12 @@ export async function deleteSignup(fd: FormData) {
   await requireAdmin();
   await db.delete(schema.signups).where(eq(schema.signups.id, str(fd.get("id"))));
   revalidatePath("/admin/signups"); revalidatePath("/admin");
+}
+
+export async function deleteSubscriber(fd: FormData) {
+  await requireAdmin();
+  await db.delete(schema.subscribers).where(eq(schema.subscribers.id, str(fd.get("id"))));
+  revalidatePath("/admin/newsletter");
 }
 
 export async function setEnquiryStatus(fd: FormData) {

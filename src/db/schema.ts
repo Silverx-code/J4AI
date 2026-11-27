@@ -144,6 +144,20 @@ export const settings = pgTable("settings", {
   value: text("value").notNull(),
 });
 
+export const pageViews = pgTable("page_views", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  visitorId: text("visitor_id").notNull(),
+  path: text("path").notNull(),
+  viewedAt: timestamp("viewed_at").notNull().defaultNow(),
+});
+
+export const subscribers = pgTable("subscribers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  email: text("email").notNull().unique(),
+  subscribedAt: timestamp("subscribed_at").notNull().defaultNow(),
+  consentAt: timestamp("consent_at").notNull().defaultNow(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Edition = typeof editions.$inferSelect;
 export type EditionMedia = typeof editionMedia.$inferSelect;

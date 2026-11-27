@@ -19,8 +19,7 @@ export const AVAILABILITY = ["Full event", "Day 1 only", "Day 2 only", "Remote s
 
 export const NAV = [
   { href: "/", label: "Home", icon: "home" },
-  { href: "/editions", label: "Editions", icon: "auto_stories" },
-  { href: "/impact", label: "Impact", icon: "insights" },
+  { href: "/impact", label: "Editions & Impact", icon: "insights" },
   { href: "/get-involved", label: "Involved", icon: "volunteer_activism" },
   { href: "/news", label: "News", icon: "campaign" },
   { href: "/shop", label: "Shop", icon: "storefront" },

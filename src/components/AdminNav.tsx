@@ -7,7 +7,8 @@ import { Icon } from "./ui";
 const ITEMS = [
   ["/admin", "Overview", "dashboard"], ["/admin/signups", "Signups", "groups"], ["/admin/enquiries", "Enquiries", "mail"],
   ["/admin/editions", "Editions", "auto_stories"], ["/admin/posts", "News posts", "newspaper"],
-  ["/admin/donations", "Donations", "volunteer_activism"], ["/admin/settings", "Settings", "settings"],
+  ["/admin/donations", "Donations", "volunteer_activism"], ["/admin/newsletter", "Subscribers", "mark_email_read"],
+  ["/admin/users", "Admins", "admin_panel_settings"], ["/admin/settings", "Settings", "settings"],
 ] as const;
 
 export default function AdminNav() {

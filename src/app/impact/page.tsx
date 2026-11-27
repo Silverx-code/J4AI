@@ -5,6 +5,7 @@ import { formatDateRange, isDone, STATUS_LABEL } from "@/lib/utils";
 import { getSettings } from "@/lib/settings";
 import BankCard from "@/components/BankCard";
 import { Icon, SectionHeading } from "@/components/ui";
+import EditionBrowser from "@/components/EditionBrowser";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Impact & Transparency" };
@@ -18,6 +19,7 @@ export default async function ImpactPage() {
   const pendingFinance = editions.filter((e) => e.status === "COMPLETED_REPORT_PENDING");
   const reports = editions.filter((e) => e.reportUrl);
   const doneCount = editions.filter((e) => isDone(e.status)).length;
+  const featured = editions.find((edition) => edition.status === "UPCOMING" || edition.status === "ONGOING") ?? null;
   const participantRows = [
     { campaign: "PAG 1.0", girlsStudents: 200, boys: 0, mothers: 30, staff: 10, volunteers: 10, idpCamps: 0 },
     { campaign: "PAG 2.0", girlsStudents: 410, boys: 0, mothers: 0, staff: 16, volunteers: 14, idpCamps: 0 },
@@ -39,9 +41,11 @@ export default async function ImpactPage() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-4">
       <div>
         <span className="inline-flex items-center gap-1 rounded-full bg-surface-container px-3 py-1 font-label-sm text-label-sm uppercase text-primary"><Icon name="verified_user" className="text-[14px]" />Transparent non-profit record</span>
-        <h1 className="mt-2 font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">Impact &amp; Transparency</h1>
-        <p className="mt-1 max-w-2xl font-body-md text-body-md text-on-surface-variant">Every donation is tracked with community-led accountability. Cumulative reach is reported by J4AI; edition details below are drawn from the field reports.</p>
+        <h1 className="mt-2 font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">Pad A Girl: Editions &amp; Impact</h1>
+        <p className="mt-1 max-w-2xl font-body-md text-body-md text-on-surface-variant">Explore every campaign edition, its verified reach, field reports, and our financial transparency in one place.</p>
       </div>
+
+      <EditionBrowser editions={editions} featured={featured} />
 
       <section className="rounded-3xl bg-gradient-to-br from-primary to-primary-container p-5 text-on-primary shadow-xl md:p-8">
         <p className="font-label-sm text-label-sm uppercase opacity-90">Mission milestone</p>

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import ScrollMotion from "@/components/ScrollMotion";
+import PageViewTracker from "@/components/PageViewTracker";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
       </head>
       <body className="flex min-h-screen flex-col">
+        <PageViewTracker />
         <Header />
         <div className="flex-1 pt-16"><ScrollMotion>{children}</ScrollMotion></div>
         <Footer />
