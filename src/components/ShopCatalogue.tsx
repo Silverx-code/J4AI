@@ -5,8 +5,8 @@ import Image from "next/image";
 import { Icon } from "@/components/ui";
 
 const shirts = [
-  { name: "Pad A Girl 4.0 Shirt", color: "Wine purple", image: "/images/merch/pag-4-shirt-wine-purple.jpg" },
-  { name: "Pad A Girl 4.0 Shirt", color: "Black", image: "/images/merch/pag-4-shirt-black.jpg" },
+  { name: "Pad A Girl 4.0 Shirt", color: "Wine purple", image: "/images/merch/pag-4-shirt-wine-purple.png" },
+  { name: "Pad A Girl 4.0 Shirt", color: "Black", image: "/images/merch/pag-4-shirt-black.png" },
 ];
 const sizes = ["S", "M", "L", "XL", "XXL"];
 const price = 4500;

@@ -68,6 +68,7 @@ async function main() {
       tagline: "Breaking Period Stigma & Promoting Dignity", startDate: "2026-10-23", endDate: "2026-10-23", hostState: "Borno State",
       targetReach: 500, attendance: 264, reach: 250, schools: 1, locations: ["Government Secondary School, Maiduguri"], pillars: ["Hygiene Kits", "Stigma Eradication", "Dignity Workshops", "Boys' Education"],
       summary: "The October 23, 2026 outreach at Government Secondary School, Maiduguri reached 250 beneficiaries: 150 girls and 100 boys. Five male teachers and 9 volunteers also participated, bringing total attendance to 264. The official report is pending.",
+      coverImage: "/images/pag-4-0-flier.png",
     },
   ];
   for (const e of editions) await db.insert(s.editions).values(e).onConflictDoNothing();
