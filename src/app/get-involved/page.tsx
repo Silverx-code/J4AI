@@ -48,13 +48,13 @@ export default async function GetInvolved({ searchParams }: { searchParams: { ta
           </figure>
           <section className="card overflow-hidden p-4">
             <h2 className="font-headline-sm text-headline-sm">Advocacy merch &amp; kits</h2>
-            <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">Pad A Girl campaign shirts for volunteers and supporters.</p>
+            <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">Pad A Girl 4.0 shirts in wine purple and black · ₦4,500 each.</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <figure><div className="relative aspect-[4/5] overflow-hidden rounded-xl"><Image src="/images/merch/pad-a-girl-3-0-shirt-brown.jpg" alt="Brown Pad A Girl 3.0 campaign shirt" fill sizes="(max-width: 768px) 50vw, 200px" className="object-cover" /></div><figcaption className="mt-1 font-label-sm text-label-sm">Brown</figcaption></figure>
-              <figure><div className="relative aspect-[4/5] overflow-hidden rounded-xl"><Image src="/images/merch/pad-a-girl-3-0-shirt-green.jpg" alt="Green Pad A Girl 3.0 campaign shirt" fill sizes="(max-width: 768px) 50vw, 200px" className="object-cover" /></div><figcaption className="mt-1 font-label-sm text-label-sm">Green</figcaption></figure>
+              <figure><div className="relative aspect-[4/5] overflow-hidden rounded-xl"><Image src="/images/merch/pag-4-shirt-wine-purple.jpg" alt="Wine purple Pad A Girl 4.0 campaign shirt" fill sizes="(max-width: 768px) 50vw, 200px" className="object-contain" /></div><figcaption className="mt-1 font-label-sm text-label-sm">Wine purple</figcaption></figure>
+              <figure><div className="relative aspect-[4/5] overflow-hidden rounded-xl"><Image src="/images/merch/pag-4-shirt-black.jpg" alt="Black Pad A Girl 4.0 campaign shirt" fill sizes="(max-width: 768px) 50vw, 200px" className="object-contain" /></div><figcaption className="mt-1 font-label-sm text-label-sm">Black</figcaption></figure>
             </div>
-            <p className="mt-3 font-body-sm text-body-sm text-on-surface-variant">Message us on WhatsApp to check sizes, prices, delivery, and payment details for Pad A Girl shirts and kits.</p>
-            <a href={`https://wa.me/${s.store_whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I would like to order Pad A Girl merchandise. Please share available sizes, prices, and delivery details.")}`} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3"><Icon name="chat" className="text-[18px]" />Order via WhatsApp</a>
+            <p className="mt-3 font-body-sm text-body-sm text-on-surface-variant">Pad A Girl 4.0 shirts are ₦4,500 each. Message us on WhatsApp to order.</p>
+            <a href={`https://wa.me/${s.store_whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I would like to order a Pad A Girl 4.0 shirt for ₦4,500. Please share the available colours, sizes, and delivery options.")}`} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3"><Icon name="chat" className="text-[18px]" />Order via WhatsApp</a>
           </section>
           <div className="card p-4 font-body-sm text-body-sm text-on-surface-variant">
             <p className="font-label-lg text-label-lg text-on-surface">Questions?</p>

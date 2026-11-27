@@ -85,6 +85,13 @@
       "when": 1795046400000,
       "tag": "0012_pag_4_verified_reach_and_status",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795737600000,
+      "tag": "0013_announce_pag_4_completed",
+      "breakpoints": true
     }
   ]
 }

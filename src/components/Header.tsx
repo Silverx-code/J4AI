@@ -2,14 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { getSession } from "@/lib/auth";
 import { NAV } from "@/lib/constants";
-import { getSettings } from "@/lib/settings";
 import { Icon } from "./ui";
 
 export default async function Header() {
-  const [session, settings] = await Promise.all([getSession(), getSettings()]);
+  const session = await getSession();
   const account = session?.user ? (session.user.role === "ADMIN" ? "/admin" : "/account") : "/login";
-  const storeNumber = settings.store_whatsapp_number.replace(/\D/g, "");
-  const storeUrl = `https://wa.me/${storeNumber}?text=${encodeURIComponent("Hi, I would like to shop from the J4AI store. Please share available products, prices, and delivery details.")}`;
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-primary pt-safe text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.12)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between border-b border-white/15 px-4">
@@ -24,10 +21,9 @@ export default async function Header() {
           {[...NAV, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((n) => (
             <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 font-label-md text-[14px] font-extrabold tracking-wide text-white transition hover:bg-white/20">{n.label}</Link>
           ))}
-          <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="rounded-full px-3 py-2 font-label-md text-[14px] font-extrabold tracking-wide text-white transition hover:bg-white/20">Shop</a>
         </nav>
         <div className="flex items-center gap-2">
-          <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !min-h-[40px] !px-3.5 !py-1.5 md:hidden" aria-label="Shop J4AI on WhatsApp"><Icon name="storefront" className="text-[18px]" /><span className="hidden sm:inline">Shop</span></a>
+          <Link href="/shop" className="btn-outline !min-h-[40px] !px-3.5 !py-1.5 md:hidden" aria-label="Shop J4AI shirts"><Icon name="storefront" className="text-[18px]" /><span className="hidden sm:inline">Shop</span></Link>
           <Link href="/donate" className="btn-secondary !min-h-[40px] !px-3.5 !py-1.5"><Icon name="favorite" fill className="text-[18px]" />Donate</Link>
           <Link href={account} aria-label={session?.user ? "Account" : "Log in"} className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-primary">
             <Icon name="person" className="text-[18px]" />

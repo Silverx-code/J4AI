@@ -82,7 +82,7 @@ async function main() {
   }
 
   const posts: (typeof s.posts.$inferInsert)[] = [
-    { title: "Pad A Girl 4.0: Outreach figures", slug: "pad-a-girl-4-0-announced", category: "Impact Report", featured: true, status: "PUBLISHED",
+    { title: "Pad A Girl 4.0 successfully completed", slug: "pad-a-girl-4-0-announced", category: "Impact Report", featured: true, status: "PUBLISHED",
       excerpt: "The October 23, 2026 outreach at Government Secondary School, Maiduguri reached 250 beneficiaries: 150 girls and 100 boys, with 264 people in total attendance.",
       body: "Pad A Girl 4.0 took place on October 23, 2026 at Government Secondary School, Maiduguri. It reached 250 beneficiaries: 150 girls and 100 boys. Five male teachers and 9 volunteers also participated, bringing total attendance to 264.\n\nThe official field report is pending. See the Impact page for figures from all four editions.",
       ctaLabel: "Get involved", ctaUrl: "/get-involved", publishedAt: new Date("2026-10-28T09:00:00Z") },

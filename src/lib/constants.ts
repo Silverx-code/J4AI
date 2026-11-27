@@ -23,6 +23,7 @@ export const NAV = [
   { href: "/impact", label: "Impact", icon: "insights" },
   { href: "/get-involved", label: "Involved", icon: "volunteer_activism" },
   { href: "/news", label: "News", icon: "campaign" },
+  { href: "/shop", label: "Shop", icon: "storefront" },
 ] as const;
 
 export const PILLARS = [
