@@ -47,6 +47,7 @@ async function main() {
       locations: ["Government Girls Secondary School, Yerwa", "Continuing Education Institute / Agency for Mass Literacy", "Federal Government Girls College, Monguno"], schools: 3, attendance: 440, reach: 410, targetReach: 600,
       summary: "Held January 22 to 26, 2026 across three institutions: Government Girls Secondary School, Yerwa; Continuing Education Institute / Agency for Mass Literacy; and Federal Government Girls College, Monguno. The report records 440 people: 410 students, 14 volunteers, and 16 staff across the three schools.",
       reportUrl: "/brand/PAG%201.0%20AND%202.0%20REPORT.pdf", reportLabel: "PAG 1.0 & 2.0 official field report",
+      coverImage: "/images/pag-2-0-flier.jpeg",
     },
     {
       programId: program.id, label: "3.0", slug: "3-0", title: "Pad A Girl 3.0", status: "COMPLETED_REPORT_PENDING",

@@ -16,7 +16,8 @@ const base = {
 const schemaIn = z.discriminatedUnion("type", [
   z.object({
     ...base, type: z.literal("VOLUNTEER"),
-    units: z.array(z.string().max(60)).min(1, "Pick at least one unit").max(8),
+    units: z.array(z.string().max(60)).min(1, "Pick at least one team or skill").max(20),
+    skills: z.string().trim().max(500).optional(),
     location: z.string().max(80).optional(), availability: z.string().max(80).optional(),
   }),
   z.object({
@@ -38,6 +39,7 @@ export async function POST(req: Request) {
   await db.insert(schema.signups).values({
     userId: session?.user?.id ?? null, type: d.type, name: d.name, email: d.email.toLowerCase(), phone: d.phone,
     units: d.type === "VOLUNTEER" ? d.units : [],
+    skills: d.type === "VOLUNTEER" ? d.skills || null : null,
     location: d.location ?? null,
     availability: d.type === "VOLUNTEER" ? d.availability ?? null : null,
     organisation: d.type === "OUTREACH_REQUEST" ? d.organisation : null,
@@ -64,12 +66,13 @@ export async function POST(req: Request) {
 
   void notifyAdmin(`New ${d.type === "VOLUNTEER" ? "volunteer application" : "outreach request"}: ${d.name}`, {
     Name: d.name, Email: d.email, Phone: d.phone, Location: d.location,
-    Units: d.type === "VOLUNTEER" ? d.units.join(", ") : undefined,
+    Teams: d.type === "VOLUNTEER" ? d.units.join(", ") : undefined,
+    Skills: d.type === "VOLUNTEER" ? d.skills || undefined : undefined,
     Organisation: d.type === "OUTREACH_REQUEST" ? d.organisation : undefined, Message: d.message,
   });
   void sendEmail({
-    to: d.email, subject: "We received your submission · Jesus For All Initiative",
-    html: `<p>Hi ${esc(d.name)},</p><p>Thank you for ${d.type === "VOLUNTEER" ? "applying to volunteer with" : "requesting an outreach from"} the Jesus For All Initiative. Our team will review it and get back to you.</p><p>Every girl deserves dignity, education and comfort.</p>`,
+    to: d.email, subject: d.type === "VOLUNTEER" ? "Your volunteer application is under review · J4AI" : "We received your outreach request · J4AI",
+    html: `<p>Hi ${esc(d.name)},</p><p>${d.type === "VOLUNTEER" ? "Your application is under review. Please monitor your Gmail inbox and spam folder over the next few days. The J4AI team will be in touch with you shortly." : "Thank you for requesting an outreach from the Jesus For All Initiative. Our team will review it and get back to you."}</p><p>Every girl deserves dignity, education and comfort.</p>`,
   });
   return NextResponse.json({ ok: true, whatsappUrl });
 }

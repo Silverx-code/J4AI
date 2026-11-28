@@ -29,10 +29,17 @@ export default async function SignupsAdmin({ searchParams }: { searchParams: { t
               <span className="chip">{r.status}</span>
             </div>
             <p className="font-body-sm text-body-sm">
-              {r.type === "VOLUNTEER" ? <>Units: <b>{r.units.join(", ")}</b> · {r.location} · {r.availability}</> : <><b>{r.organisation}</b> · {r.location}{r.girlsCount ? ` · ~${r.girlsCount} girls` : ""}</>}
+              {r.type === "VOLUNTEER" ? <>Teams: <b>{r.units.join(", ")}</b> · {r.location} · {r.availability}</> : <><b>{r.organisation}</b> · {r.location}{r.girlsCount ? ` · ~${r.girlsCount} girls` : ""}</>}
             </p>
             {r.message && <p className="rounded-xl bg-surface-container-low p-3 font-body-sm text-body-sm text-on-surface-variant">{r.message}</p>}
+            {r.type === "VOLUNTEER" && r.skills && <p className="rounded-xl bg-surface-container-low p-3 font-body-sm text-body-sm"><b>Skills:</b> {r.skills}</p>}
             <div className="flex flex-wrap gap-2">
+              <a
+                className="btn-primary !min-h-[36px] !py-1"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent(r.type === "VOLUNTEER" ? "Your volunteer application is under review · J4AI" : "We received your outreach request · J4AI")}&body=${encodeURIComponent(r.type === "VOLUNTEER" ? `Hello ${r.name},\n\nYour application is under review. Please monitor your Gmail inbox and spam folder over the next few days. The J4AI team will be in touch with you shortly.\n\nThank you,\nJesus For All Initiative` : `Hello ${r.name},\n\nWe received your outreach request. Our team will review it and contact you to discuss next steps.\n\nThank you,\nJesus For All Initiative`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >Compose confirmation in Gmail</a>
               {(["APPROVED", "REJECTED", "PENDING"] as const).filter((s) => s !== r.status).map((s) => (
                 <form key={s} action={setSignupStatus}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value={s} /><button className={s === "APPROVED" ? "btn-primary !min-h-[36px] !py-1" : "btn-outline !min-h-[36px] !py-1"}>{s === "APPROVED" ? "Approve" : s === "REJECTED" ? "Reject" : "Mark pending"}</button></form>
               ))}

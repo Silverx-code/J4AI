@@ -13,7 +13,6 @@ export default function InvolvedForms({ initialTab = "volunteer", eventLabel }: 
   const [nigeriaState, setNigeriaState] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
-  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,13 +21,12 @@ export default function InvolvedForms({ initialTab = "volunteer", eventLabel }: 
     const g = (k: string) => String(f.get(k) ?? "");
     const location = country === "Nigeria" ? `Nigeria, ${nigeriaState}` : country;
     const payload = tab === "volunteer"
-      ? { type: "VOLUNTEER", name: g("name"), email: g("email"), phone: g("phone"), units, location, availability: g("availability"), message: g("message"), website: g("website") }
+      ? { type: "VOLUNTEER", name: g("name"), email: g("email"), phone: g("phone"), units, skills: g("skills"), location, availability: g("availability"), message: g("message"), website: g("website") }
       : { type: "OUTREACH_REQUEST", name: g("name"), email: g("email"), phone: g("phone"), organisation: g("organisation"), location, girlsCount: g("girlsCount") || undefined, message: g("message"), website: g("website") };
     try {
       const res = await fetch("/api/signups", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error ?? "Something went wrong");
-      setWhatsappUrl(j.whatsappUrl ?? "");
       setState("done");
     } catch (err) { setError((err as Error).message); setState("idle"); }
   }
@@ -39,9 +37,8 @@ export default function InvolvedForms({ initialTab = "volunteer", eventLabel }: 
         <Icon name="check_circle" fill className="text-[48px] text-primary" />
         <h3 className="font-headline-md text-headline-md">Thank you!</h3>
         <p className="max-w-sm font-body-md text-body-md text-on-surface-variant">
-          {tab === "volunteer" ? "Your volunteer application has been saved. Send its details to the J4AI team on WhatsApp to notify them." : "Your outreach request has been received. Our team will contact you to discuss next steps."}
+          {tab === "volunteer" ? "Your application is under review. Please monitor your Gmail inbox and spam folder over the next few days. The J4AI team will be in touch with you shortly." : "Your outreach request has been received. Our team will contact you to discuss next steps."}
         </p>
-        {tab === "volunteer" && whatsappUrl && <a className="btn-primary mt-2" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" className="text-[18px]" />Send application on WhatsApp</a>}
         <button className="btn-outline mt-2" onClick={() => { setState("idle"); setUnits([]); }}>Submit another</button>
       </div>
     );
@@ -73,7 +70,7 @@ export default function InvolvedForms({ initialTab = "volunteer", eventLabel }: 
         {tab === "volunteer" ? (
           <>
             <div>
-              <div className="flex items-center justify-between"><span className="label !mb-0">Preferred unit(s) *</span><span className="font-label-sm text-label-sm text-primary">{units.length} selected</span></div>
+              <div className="flex items-center justify-between"><span className="label !mb-0">Preferred team(s) *</span><span className="font-label-sm text-label-sm text-primary">{units.length} selected</span></div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {VOLUNTEER_UNITS.map((u) => {
                   const on = units.includes(u);
@@ -83,6 +80,10 @@ export default function InvolvedForms({ initialTab = "volunteer", eventLabel }: 
                   );
                 })}
               </div>
+            </div>
+            <div>
+              <label className="label" htmlFor="skills">Skills you can contribute</label>
+              <textarea id="skills" name="skills" rows={3} maxLength={500} className="field" placeholder="Type your skills, for example graphic design, photography, first aid, teaching, or translation." />
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <LocationFields country={country} setCountry={(value) => { setCountry(value); setNigeriaState(""); }} nigeriaState={nigeriaState} setNigeriaState={setNigeriaState} />

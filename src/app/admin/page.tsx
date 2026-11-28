@@ -7,23 +7,29 @@ import { deleteSubscriber } from "@/app/admin/actions";
 
 export default async function AdminOverview() {
   const count = async (t: any, cond: any) => (await db.select({ c: sql<number>`count(*)::int` }).from(t).where(cond))[0].c;
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-  const [pendingSignups, unread, pendingDon, drafts, recent, subscribers] = await Promise.all([
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace("T", " ");
+  const [pendingSignups, unread, pendingDon, drafts, recent, subscribersResult] = await Promise.all([
     count(schema.signups, eq(schema.signups.status, "PENDING")),
     count(schema.enquiries, eq(schema.enquiries.status, "UNREAD")),
     count(schema.donations, eq(schema.donations.status, "PENDING")),
     count(schema.posts, eq(schema.posts.status, "DRAFT")),
     db.select().from(schema.signups).orderBy(desc(schema.signups.createdAt)).limit(6),
-    db.select().from(schema.subscribers).orderBy(desc(schema.subscribers.subscribedAt)),
+    db.select().from(schema.subscribers).orderBy(desc(schema.subscribers.subscribedAt)).catch(() => null),
   ]);
-  const [traffic] = await db.select({
-    total: sql<number>`count(*)::int`,
-    visitors: sql<number>`count(distinct ${schema.pageViews.visitorId})::int`,
-    last30Days: sql<number>`count(*) filter (where ${schema.pageViews.viewedAt} >= ${thirtyDaysAgo})::int`,
-    visitorsLast30Days: sql<number>`count(distinct ${schema.pageViews.visitorId}) filter (where ${schema.pageViews.viewedAt} >= ${thirtyDaysAgo})::int`,
-  }).from(schema.pageViews);
-  const popularPages = await db.select({ path: schema.pageViews.path, views: sql<number>`count(*)::int` })
-    .from(schema.pageViews).groupBy(schema.pageViews.path).orderBy(sql`count(*) desc`).limit(6);
+  const subscribers = subscribersResult ?? [];
+  const analyticsResult = await Promise.all([
+    db.select({
+      total: sql<number>`count(*)::int`,
+      visitors: sql<number>`count(distinct ${schema.pageViews.visitorId})::int`,
+      last30Days: sql<number>`count(*) filter (where ${schema.pageViews.viewedAt} >= ${thirtyDaysAgo}::timestamp)::int`,
+      visitorsLast30Days: sql<number>`count(distinct ${schema.pageViews.visitorId}) filter (where ${schema.pageViews.viewedAt} >= ${thirtyDaysAgo}::timestamp)::int`,
+    }).from(schema.pageViews),
+    db.select({ path: schema.pageViews.path, views: sql<number>`count(*)::int` })
+      .from(schema.pageViews).groupBy(schema.pageViews.path).orderBy(sql`count(*) desc`).limit(6),
+  ]).then(([summary, pages]) => ({ summary: summary[0], pages, error: false as const }))
+    .catch(() => ({ summary: { total: 0, visitors: 0, last30Days: 0, visitorsLast30Days: 0 }, pages: [], error: true as const }));
+  const traffic = analyticsResult.summary;
+  const popularPages = analyticsResult.pages;
   const cards = [
     ["/admin/signups", "groups", "Pending signups", pendingSignups],
     ["/admin/enquiries", "mail", "Unread enquiries", unread],
@@ -53,6 +59,7 @@ export default async function AdminOverview() {
           <p className="p-3 font-label-lg text-label-lg">Most visited pages</p>
           {popularPages.length ? popularPages.map((page) => <div key={page.path} className="flex justify-between gap-3 px-3 py-2 font-body-sm text-body-sm"><span className="truncate">{page.path}</span><b>{page.views.toLocaleString()} views</b></div>) : <p className="p-3 font-body-sm text-body-sm text-on-surface-variant">Traffic will appear here after visitors browse the site.</p>}
         </div>
+        {analyticsResult.error && <p role="status" className="mt-2 rounded-xl bg-secondary-fixed p-3 font-body-sm text-body-sm text-on-secondary-fixed-variant">Traffic data is temporarily unavailable. Apply the latest database migrations to enable analytics.</p>}
       </section>
       <section>
         <div className="mb-2 flex items-end justify-between gap-2">
@@ -67,6 +74,7 @@ export default async function AdminOverview() {
             </div>
           )) : <p className="p-4 font-body-sm text-body-sm text-on-surface-variant">No subscribers yet.</p>}
         </div>
+        {!subscribersResult && <p role="status" className="mt-2 rounded-xl bg-secondary-fixed p-3 font-body-sm text-body-sm text-on-secondary-fixed-variant">The subscriber list is temporarily unavailable. Apply the latest database migrations to enable newsletter signups.</p>}
       </section>
       <section>
         <h2 className="mb-2 font-headline-sm text-headline-sm">Latest signups</h2>

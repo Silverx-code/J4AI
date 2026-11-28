@@ -113,6 +113,20 @@
       "when": 1795996800000,
       "tag": "0016_add_newsletter_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796083200000,
+      "tag": "0017_add_signup_skills",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796169600000,
+      "tag": "0018_set_pag_2_cover_image",
+      "breakpoints": true
     }
   ]
 }

@@ -88,6 +88,7 @@ export const signups = pgTable("signups", {
   email: text("email").notNull(),
   phone: text("phone"),
   units: text("units").array().notNull().default([]),
+  skills: text("skills"),
   location: text("location"),
   availability: text("availability"),
   organisation: text("organisation"),
