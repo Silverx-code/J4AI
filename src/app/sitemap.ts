@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getEditions, getPublishedPosts } from "@/lib/queries";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = "https://www.fruitfulvinefoundation.com";
 
 export const dynamic = "force-dynamic";
 
