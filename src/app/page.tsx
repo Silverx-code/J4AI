@@ -19,10 +19,10 @@ export default async function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-6 md:gap-24 md:py-10">
-      <section aria-labelledby="home-hero-title" className="grid overflow-hidden rounded-[2rem] bg-primary text-white shadow-xl md:min-h-[34rem] md:grid-cols-[1.05fr_0.95fr]">
-        <div className="flex flex-col items-start justify-center p-6 sm:p-9 lg:p-12">
+      <section aria-labelledby="home-hero-title" className="cinematic-hero full-bleed-hero grid overflow-hidden bg-primary text-white md:min-h-[calc(100svh-4rem)] md:grid-cols-[0.95fr_1.05fr]">
+        <div className="cinematic-hero-content flex flex-col items-start justify-center px-6 py-12 sm:px-10 sm:py-16 lg:pl-[8vw] lg:pr-16">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 font-label-sm text-label-sm uppercase tracking-[0.12em] text-white">
-            <span className="h-2 w-2 rounded-full bg-secondary-fixed" />Jesus For All Initiative
+            <span className="h-2 w-2 rounded-full bg-secondary-fixed" />Pad A Girl campaign
           </span>
           <h1 id="home-hero-title" className="mt-6 max-w-2xl font-display-serif text-5xl leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
             Every girl deserves <em className="text-primary-fixed">dignity.</em>
@@ -31,29 +31,43 @@ export default async function HomePage() {
             We help girls access menstrual health education and practical support so they can learn, grow, and take part in school with confidence.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/get-involved" className="btn-white">Get involved <Icon name="arrow_forward" className="text-[18px]" /></Link>
-            <Link href="/donate" className="btn-glass">Support the campaign</Link>
+            <Link href="/donate" className="btn-white">Support a girl <Icon name="arrow_forward" className="text-[18px]" /></Link>
+            <Link href="/impact" className="btn-glass">See our impact</Link>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-label-sm text-label-sm uppercase tracking-wide text-primary-fixed">
+          <div className="mt-8 grid w-full max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-5 text-white">
+            <div>
+              <p className="font-display-serif text-3xl leading-none sm:text-4xl">{stats.reach.toLocaleString()}+</p>
+              <p className="mt-1 font-label-sm text-label-sm uppercase tracking-wide text-white/70">Girls reached</p>
+            </div>
+            <div>
+              <p className="font-display-serif text-3xl leading-none sm:text-4xl">{stats.schools.toLocaleString()}+</p>
+              <p className="mt-1 font-label-sm text-label-sm uppercase tracking-wide text-white/70">Schools supported</p>
+            </div>
+            <div>
+              <p className="font-display-serif text-3xl leading-none sm:text-4xl">{stats.editions.toLocaleString()}+</p>
+              <p className="mt-1 font-label-sm text-label-sm uppercase tracking-wide text-white/70">Campaigns held</p>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-label-sm text-label-sm uppercase tracking-wide text-primary-fixed">
             <span className="inline-flex items-center gap-1.5"><Icon name="school" className="text-[17px]" />Education</span>
             <span className="inline-flex items-center gap-1.5"><Icon name="health_and_safety" className="text-[17px]" />Health</span>
             <span className="inline-flex items-center gap-1.5"><Icon name="favorite" className="text-[16px]" />Dignity</span>
           </div>
         </div>
 
-        <div className="relative min-h-[20rem] bg-primary-container md:min-h-full">
+        <div className="cinematic-hero-media relative min-h-[22rem] bg-primary-container md:min-h-full">
           <Image
             src="/images/field-session-wide.jpg"
             alt="Girls gathered for a Pad A Girl menstrual health session"
             fill
             priority
             sizes="(max-width: 768px) 100vw, 48vw"
-            className="object-cover object-center"
+            className="cinematic-hero-image object-cover object-[center_68%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent md:bg-gradient-to-l md:from-black/10 md:via-transparent md:to-transparent" />
           <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/25 bg-white/90 p-4 text-on-surface shadow-lg backdrop-blur-sm sm:bottom-7 sm:left-7 sm:right-7">
             <p className="font-label-sm text-label-sm uppercase text-primary">Pad A Girl</p>
-            <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">Menstrual health, practical care, and the confidence to stay in school.</p>
+            <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">A dignity kit, menstrual health education, and the confidence to stay in school.</p>
           </div>
         </div>
       </section>
@@ -89,17 +103,19 @@ export default async function HomePage() {
 
       {campaign && <CampaignFeature campaign={campaign} />}
 
-      <section aria-labelledby="what-we-do-title">
-        <div className="mb-6 max-w-2xl">
+      <section aria-labelledby="what-we-do-title" className="relative overflow-hidden rounded-[2rem] bg-[#fffaff] px-1 py-2 sm:px-2">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border-[32px] border-primary-fixed/35" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-secondary-fixed/20 blur-3xl" />
+        <div className="relative mb-6 max-w-2xl">
           <p className="font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary">What we do</p>
           <h2 id="what-we-do-title" className="mt-1 font-display-serif text-4xl leading-tight sm:text-5xl">Care that keeps girls learning</h2>
           <p className="mt-3 font-body-md text-body-md text-on-surface-variant">We pair practical support with useful information, meeting girls with care, respect, and an invitation to shape their own futures.</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Pillar icon="menu_book" title="Education" tone="bg-primary-fixed text-primary" body="Clear, age-appropriate menstrual health education that helps girls understand their bodies and make informed choices." />
-          <Pillar icon="health_and_safety" title="Health" tone="bg-secondary-fixed text-secondary" body="Pads and hygiene kits, alongside practical guidance that supports health, comfort, and everyday wellbeing." />
-          <Pillar icon="sentiment_satisfied" title="Dignity" tone="bg-[#E4F4F2] text-[#176B62]" body="Creating supportive spaces where periods do not stand between girls and school, confidence, or opportunity." />
-          <Pillar icon="menu_book" title="Boys' education" tone="bg-secondary-fixed text-secondary" body="Helping boys understand menstrual health and support respectful, inclusive school communities." />
+        <div className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <Pillar number="01" icon="menu_book" title="Education" tone="bg-primary-fixed text-primary" body="Clear, age-appropriate menstrual health education that helps girls understand their bodies and make informed choices." />
+          <Pillar number="02" icon="health_and_safety" title="Health" tone="bg-secondary-fixed text-secondary" body="Pads and hygiene kits, alongside practical guidance that supports health, comfort, and everyday wellbeing." />
+          <Pillar number="03" icon="sentiment_satisfied" title="Dignity" tone="bg-[#E4F4F2] text-[#176B62]" body="Creating supportive spaces where periods do not stand between girls and school, confidence, or opportunity." />
+          <Pillar number="04" icon="menu_book" title="Boys' education" tone="bg-secondary-fixed text-secondary" body="Helping boys understand menstrual health and support respectful, inclusive school communities." />
         </div>
       </section>
 
@@ -229,14 +245,17 @@ function CampaignFeature({ campaign }: { campaign: NonNullable<Awaited<ReturnTyp
   );
 }
 
-function Pillar({ icon, title, tone, body }: { icon: string; title: string; tone: string; body: string }) {
+function Pillar({ number, icon, title, tone, body }: { number: string; icon: string; title: string; tone: string; body: string }) {
   return (
-    <article className="card flex flex-col gap-4 p-5 sm:p-6">
-      <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}><Icon name={icon} className="text-[25px]" /></div>
-      <div>
-        <h3 className="font-display-serif text-3xl leading-tight">{title}</h3>
-        <p className="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">{body}</p>
+    <article className="group card relative flex min-h-[17rem] flex-col gap-5 overflow-hidden p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary-fixed-dim hover:shadow-[0_18px_38px_-18px_rgba(183,0,81,0.35)] sm:p-6">
+      <div className="absolute right-5 top-5 font-display-serif text-5xl leading-none text-primary/10 transition-colors duration-500 group-hover:text-primary/20">{number}</div>
+      <div className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${tone} transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110`}><Icon name={icon} className="text-[25px]" /></div>
+      <div className="relative flex flex-1 flex-col">
+        <h3 className="font-display-serif text-3xl leading-tight text-on-surface">{title}</h3>
+        <span className="mt-3 h-px w-10 bg-primary-fixed-dim transition-all duration-500 group-hover:w-16" />
+        <p className="mt-3 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">{body}</p>
       </div>
+      <div className="relative mt-auto flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-[0.12em] text-primary opacity-70 transition-all duration-500 group-hover:gap-3 group-hover:opacity-100">Explore focus <Icon name="arrow_forward" className="text-[16px]" /></div>
     </article>
   );
 }

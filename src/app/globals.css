@@ -4,11 +4,23 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-surface font-body-md text-body-md text-on-surface antialiased; }
+  body {
+    @apply bg-surface font-body-md text-body-md text-on-surface antialiased;
+    background-image:
+      radial-gradient(circle at 8% 2%, rgba(255, 217, 223, 0.48), transparent 27rem),
+      radial-gradient(circle at 96% 28%, rgba(255, 219, 209, 0.28), transparent 24rem),
+      linear-gradient(180deg, #fffaff 0%, #fcf8ff 52%, #fffafc 100%);
+    background-attachment: fixed;
+  }
   ::selection { background: #ffd9df; }
 }
 
 @layer utilities {
+  .full-bleed-hero {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+  }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
   .scrollbar-none { scrollbar-width: none; }
@@ -36,6 +48,22 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html.motion-enabled main {
+    position: relative;
+    isolation: isolate;
+  }
+  html.motion-enabled main::before {
+    position: absolute;
+    z-index: -3;
+    top: -6rem;
+    left: 50%;
+    width: min(44rem, 78vw);
+    height: 24rem;
+    pointer-events: none;
+    content: "";
+    background: radial-gradient(circle, rgba(255, 217, 223, 0.4), transparent 68%);
+    transform: translateX(-50%);
+  }
   html.motion-enabled .scroll-motion-item {
     transition: opacity 620ms ease, transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 260ms ease, border-color 260ms ease;
     transition-delay: var(--scroll-delay, 0ms);
@@ -47,6 +75,103 @@ h1, h2, h3, h4, h5, h6,
   html.motion-enabled .scroll-motion-item[data-scroll-visible="true"] {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  html.motion-enabled .scroll-motion-item:not(.cinematic-hero) {
+    position: relative;
+    isolation: isolate;
+  }
+  html.motion-enabled main > section.scroll-motion-item:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-item::before {
+    position: absolute;
+    z-index: -1;
+    inset: -1.25rem -0.75rem;
+    border-radius: 2rem;
+    pointer-events: none;
+    content: "";
+    opacity: 0.68;
+  }
+  html.motion-enabled main > section.scroll-motion-variant-0:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-0::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 217, 223, 0.24));
+  }
+  html.motion-enabled main > section.scroll-motion-variant-1:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-1::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 219, 209, 0.2));
+  }
+  html.motion-enabled main > section.scroll-motion-variant-2:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-2::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(228, 244, 242, 0.3));
+  }
+  html.motion-enabled main > section.scroll-motion-variant-3:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-3::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(239, 236, 255, 0.48));
+  }
+  html.motion-enabled main > section.scroll-motion-variant-4:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-4::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 231, 241, 0.34));
+  }
+  html.motion-enabled main > section.scroll-motion-variant-5:not(.cinematic-hero)::before,
+  html.motion-enabled main > div.scroll-motion-variant-5::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(225, 241, 255, 0.3));
+  }
+  html.is-scrolling main > section.scroll-motion-item[data-scroll-visible="true"]:not(.cinematic-hero)::before,
+  html.is-scrolling main > div.scroll-motion-item[data-scroll-visible="true"]::before {
+    background-size: 140% 140%;
+    animation: section-surface-drift 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes section-surface-drift {
+    from { background-position: 0% 0%; opacity: 0.58; }
+    to { background-position: 100% 100%; opacity: 0.82; }
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-0 {
+    transform: translateY(34px) scale(0.97);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-1 {
+    transform: translateX(-30px) rotate(-0.7deg);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-2 {
+    transform: translateX(30px) rotate(0.7deg);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-3 {
+    transform: translateY(25px) scale(0.93);
+    filter: blur(5px);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-4 {
+    transform: translateY(28px) rotate(-1.2deg) scale(0.98);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]).scroll-motion-variant-5 {
+    transform: translateY(28px) rotate(1.2deg) scale(0.98);
+  }
+  html.motion-enabled .scroll-motion-item > .scroll-motion-child {
+    transition: opacity 680ms ease, transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--child-delay, 0ms);
+  }
+  html.motion-enabled .scroll-motion-item:not([data-scroll-visible="true"]) > .scroll-motion-child {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  html.motion-enabled .scroll-motion-item[data-scroll-visible="true"] > .scroll-motion-child {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  html.motion-enabled .cinematic-hero-content {
+    transform: translateY(var(--hero-content-shift, 0px));
+    transition: transform 160ms linear;
+  }
+  html.motion-enabled .cinematic-hero-image {
+    transform: translate3d(0, var(--hero-image-shift, 0px), 0) scale(var(--hero-image-scale, 1.08));
+    transform-origin: center center;
+    transition: transform 160ms linear;
+    will-change: transform;
+  }
+  .cinematic-hero-media::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(115deg, rgba(183, 0, 81, 0.18), transparent 42%, rgba(255, 219, 209, 0.12));
+    mix-blend-mode: soft-light;
   }
   .motion-page-enter { animation: page-enter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes page-enter {
@@ -54,9 +179,34 @@ h1, h2, h3, h4, h5, h6,
     to { opacity: 1; transform: translateY(0); }
   }
   .card:is(a, article, figure):hover {
-    transform: translateY(-4px);
+    transform: translateY(-8px) scale(1.015);
     border-color: #e9abc0;
-    box-shadow: 0 14px 30px -12px rgba(183, 0, 81, 0.24);
+    box-shadow: 0 20px 38px -14px rgba(183, 0, 81, 0.36), 0 0 0 1px rgba(255, 177, 193, 0.35);
+  }
+  .card:is(a, article, figure) {
+    position: relative;
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 360ms ease, border-color 260ms ease;
+  }
+  .card:is(a, article, figure)::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    opacity: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.34) 48%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  html.is-scrolling .card:is(a, article, figure)[data-scroll-visible="true"]::after {
+    opacity: 1;
+    animation: card-scroll-sheen 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+  }
+  html.is-scrolling .card:is(a, article, figure)[data-scroll-visible="true"] {
+    box-shadow: 0 12px 28px -18px rgba(183, 0, 81, 0.32);
+  }
+  @keyframes card-scroll-sheen {
+    0%, 35% { transform: translateX(-120%); }
+    75%, 100% { transform: translateX(120%); }
   }
   .card img { transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
   .card:is(a, article, figure):hover img { transform: scale(1.035); }
@@ -71,6 +221,7 @@ h1, h2, h3, h4, h5, h6,
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .cinematic-hero-image { transform: none !important; }
 }
 
 /* form controls (design: 12px radius, warm border, magenta focus ring) */
